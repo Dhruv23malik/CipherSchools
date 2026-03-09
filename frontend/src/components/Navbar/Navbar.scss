@@ -1,0 +1,97 @@
+@use '../../styles/variables' as *;
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  box-shadow: $shadow-subtle;
+  backdrop-filter: blur(16px);
+
+  @media (min-width: 768px) {
+    padding: 0.75rem 1.2rem;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 0, #38bdf8, #0ea5e9 35%, #111827 80%);
+    color: #e0f2fe;
+    font-size: 0.95rem;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4), 0 10px 25px rgba(15, 23, 42, 0.8);
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  &__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  &__subtitle {
+    font-size: 0.7rem;
+    color: $color-text-soft;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.12rem;
+    border-radius: 999px;
+    background-color: #020617;
+    border: 1px solid rgba(41, 55, 85, 0.9);
+  }
+
+  &__tab {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    padding: 0.32rem 0.9rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition:
+      color 0.18s ease,
+      background-color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.12s ease;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      color: $color-text-primary;
+      background-color: rgba(30, 64, 175, 0.6);
+    }
+
+    &--active {
+      color: #e0f2fe;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.4), #1d4ed8 70%);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7), 0 12px 30px rgba(15, 23, 42, 0.9);
+      transform: translateY(-0.5px);
+    }
+  }
+}
+

@@ -1,0 +1,210 @@
+@use '../../styles/variables' as *;
+
+.editor-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(55, 65, 81, 0.9);
+    background-color: rgba(15, 23, 42, 0.95);
+    padding: 0.2rem 0.65rem;
+    color: $color-text-soft;
+    font-size: $font-size-xs;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.1s ease;
+
+    &:hover {
+      border-color: rgba(56, 189, 248, 0.7);
+      color: $color-text-primary;
+      transform: translateY(-0.5px);
+    }
+  }
+
+  &__back-icon {
+    font-size: 0.9rem;
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+
+    @media (min-width: 900px) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  &__left,
+  &__right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__left {
+    @media (min-width: 900px) {
+      flex: 0 0 32%;
+    }
+  }
+
+  &__right {
+    @media (min-width: 900px) {
+      flex: 1;
+    }
+  }
+
+  &__panel {
+    padding: 0.7rem 0.8rem;
+    border-radius: $radius-md;
+    border: 1px solid rgba(31, 41, 55, 0.95);
+    background: linear-gradient(135deg, #020617, #020617 40%, #020617);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 1);
+
+    &--problem {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    &--sample-data {
+      border-style: dashed;
+    }
+  }
+
+  &__panel-title {
+    margin: 0 0 0.25rem;
+    font-size: $font-size-sm;
+    font-weight: 500;
+  }
+
+  &__panel-text {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+  }
+
+  &__chip {
+    font-size: $font-size-xs;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background-color: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(55, 65, 81, 0.9);
+    color: $color-text-soft;
+
+    strong {
+      color: $color-text-primary;
+      font-weight: 500;
+    }
+  }
+
+  &__sample-table-wrapper {
+    margin-top: 0.6rem;
+    border-radius: $radius-sm;
+    border: 1px solid rgba(31, 41, 55, 0.95);
+    background-color: #020617;
+    overflow: hidden;
+  }
+
+  &__sample-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-xs;
+  }
+
+  &__sample-row:nth-child(even) {
+    background-color: rgba(15, 23, 42, 0.95);
+  }
+
+  &__sample-cell {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    text-align: left;
+
+    &--header {
+      font-weight: 500;
+      color: $color-text-muted;
+      background-color: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+    }
+  }
+
+  &__bottom {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__hint-banner {
+    padding: 0.6rem 0.75rem;
+    border-radius: $radius-md;
+    border: 1px solid rgba(56, 189, 248, 0.7);
+    background: linear-gradient(135deg, rgba(8, 47, 73, 0.96), rgba(15, 23, 42, 0.98));
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__hint-label {
+    font-size: $font-size-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #e0f2fe;
+  }
+
+  &__hint-text {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: #e0f2fe;
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
+      font-size: 0.75rem;
+      padding: 0.08rem 0.3rem;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.7);
+    }
+  }
+}
+
